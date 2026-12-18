@@ -42,9 +42,12 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        // An overlay update can keep notification access while leaving the listener unbound.
-        // Rebinding is idempotent when the service is already connected.
-        NotificationCaptureConnection.requestReconnect(this)
+        // Avoid cycling a healthy binding on every resume. If an overlay update or force-stop
+        // left access granted without a live listener, restore only the binding, not permission.
+        val app = application as LedgerApplication
+        if (!app.container.captureRuntime.state.value.connected) {
+            NotificationCaptureConnection.requestReconnect(this)
+        }
     }
 }
 

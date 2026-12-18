@@ -6,7 +6,7 @@
 
 ## 下载安装
 
-- 在 [GitHub Releases](https://github.com/kikpop412-boop/ShiZhang-Ledger/releases/latest) 下载 `ShiZhang-Ledger-1.0.2-debug.apk` 并侧载安装，支持 Android 8.0 及以上。
+- 在 [GitHub Releases](https://github.com/kikpop412-boop/ShiZhang-Ledger/releases/latest) 下载 `ShiZhang-Ledger-1.0.3-debug.apk` 并侧载安装，支持 Android 8.0 及以上。
 - 当前安装包使用 Android 调试签名；APK 是通用程序文件，不包含开发者或任何用户的账本数据。首次安装后是空账本，数据只保存在安装该 APK 的手机本地。
 - 如需自动捕获，请在系统设置中手动授予“通知使用权”，并在应用内开启捕获。应用不会上传支付通知，也不宣称能读取完整支付流水。
 
@@ -42,7 +42,7 @@
 ### 通知捕获与待确认
 
 - 使用 `NotificationListenerService`，只在用户明确授予通知访问权限且捕获开关打开时工作。
-- 覆盖安装或系统回收进程后，即使授权仍保留，监听服务也可能没有绑定。应用回到前台时会请求系统重新绑定；待确认页也提供“重新连接监听”，并以系统实际连接状态为准。
+- 覆盖安装或系统回收进程后，即使授权仍保留，监听服务也可能没有绑定。应用回到前台时会先临时解绑、再立即请求系统重新绑定（不会撤回通知访问授权）；待确认页也提供“重新连接监听”，并以系统实际连接状态为准。
 - 微信和支付宝分别实现解析器，没有无障碍、屏幕读取、短信或联网权限。
 - 可识别消费、疑似工资、其他收入、退款、转账、充值和未知交易；所有结果进入待确认列表。
 - 充值、未知交易必须由用户明确选择正式交易类型后才能入账。
@@ -120,7 +120,7 @@ $env:ANDROID_HOME = "$env:LOCALAPPDATA\Android\Sdk"
 可安装调试包生成到：
 
 ```text
-dist/拾账-1.0.2-debug.apk
+dist/拾账-1.0.3-debug.apk
 ```
 
 该 APK 使用 Android 调试签名，可直接侧载安装。正式商店发布时应使用项目所有者自行保管的发布密钥重新签名，仓库不包含密钥。

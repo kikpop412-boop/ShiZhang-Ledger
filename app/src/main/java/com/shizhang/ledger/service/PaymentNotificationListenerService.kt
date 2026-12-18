@@ -12,7 +12,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
@@ -35,12 +34,6 @@ class PaymentNotificationListenerService : NotificationListenerService() {
             it.copy(connected = false, lastMessage = "系统已断开通知监听；拾账无法捕获断开期间的通知")
         }
         super.onListenerDisconnected()
-        scope.launch {
-            // A disconnect is also delivered during an update, when this coroutine is cancelled.
-            // For transient system/process disconnects, ask for one fresh binding after teardown.
-            delay(1_500)
-            NotificationCaptureConnection.requestReconnect(applicationContext)
-        }
     }
 
     override fun onNotificationPosted(sbn: StatusBarNotification?) {
