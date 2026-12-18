@@ -1,0 +1,24 @@
+*.iml
+.gradle/
+.kotlin/
+.idea/
+local.properties
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+app/build/
+*.jks
+*.keystore
+private.properties
+verification/
+
+# Private ledger data and local-only artifacts must never enter the public repository.
+记账备份_*.json
+账本.html
+账本-v2.1.0.apk
+dist/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3

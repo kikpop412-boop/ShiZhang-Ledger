@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">拾账</string>
+    <string name="notification_listener_name">拾账 · 支付通知捕获</string>
+</resources>
