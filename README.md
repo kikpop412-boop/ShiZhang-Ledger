@@ -6,7 +6,7 @@
 
 ## 下载安装
 
-- 在 [GitHub Releases](https://github.com/kikpop412-boop/ShiZhang-Ledger/releases/latest) 下载 `拾账-1.0.1-debug.apk` 并侧载安装，支持 Android 8.0 及以上。
+- 在 [GitHub Releases](https://github.com/kikpop412-boop/ShiZhang-Ledger/releases/latest) 下载 `ShiZhang-Ledger-1.0.1-debug.apk` 并侧载安装，支持 Android 8.0 及以上。
 - 当前安装包使用 Android 调试签名；APK 是通用程序文件，不包含开发者或任何用户的账本数据。首次安装后是空账本，数据只保存在安装该 APK 的手机本地。
 - 如需自动捕获，请在系统设置中手动授予“通知使用权”，并在应用内开启捕获。应用不会上传支付通知，也不宣称能读取完整支付流水。
 
