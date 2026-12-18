@@ -16,6 +16,7 @@ import com.shizhang.ledger.presentation.LedgerViewModel
 import com.shizhang.ledger.presentation.navigation.LedgerApp
 import com.shizhang.ledger.presentation.theme.LedgerTheme
 import com.shizhang.ledger.service.CaptureRuntime
+import com.shizhang.ledger.service.NotificationCaptureConnection
 
 class MainActivity : ComponentActivity() {
     private val viewModel: LedgerViewModel by viewModels {
@@ -37,6 +38,13 @@ class MainActivity : ComponentActivity() {
                 LedgerApp(snapshot, viewModel)
             }
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // An overlay update can keep notification access while leaving the listener unbound.
+        // Rebinding is idempotent when the service is already connected.
+        NotificationCaptureConnection.requestReconnect(this)
     }
 }
 

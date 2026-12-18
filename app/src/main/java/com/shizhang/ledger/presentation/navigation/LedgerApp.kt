@@ -2,6 +2,7 @@ package com.shizhang.ledger.presentation.navigation
 
 import android.content.Intent
 import android.provider.Settings
+import android.widget.Toast
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BarChart
@@ -29,7 +30,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLifecycleOwner
-import androidx.core.app.NotificationManagerCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -46,6 +46,8 @@ import com.shizhang.ledger.presentation.screens.HomeScreen
 import com.shizhang.ledger.presentation.screens.PendingScreen
 import com.shizhang.ledger.presentation.screens.SettingsScreen
 import com.shizhang.ledger.presentation.screens.StatsScreen
+import com.shizhang.ledger.service.NotificationCaptureConnection
+import com.shizhang.ledger.service.ReconnectRequestResult
 
 private const val HOME = "home"
 private const val BILLS = "bills"
@@ -76,14 +78,12 @@ fun LedgerApp(snapshot: LedgerSnapshot, viewModel: LedgerViewModel) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var notificationAccess by remember {
-        mutableStateOf(
-            NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName),
-        )
+        mutableStateOf(NotificationCaptureConnection.hasAccess(context))
     }
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
-                notificationAccess = NotificationManagerCompat.getEnabledListenerPackages(context).contains(context.packageName)
+                notificationAccess = NotificationCaptureConnection.hasAccess(context)
             }
         }
         lifecycleOwner.lifecycle.addObserver(observer)
@@ -157,6 +157,14 @@ fun LedgerApp(snapshot: LedgerSnapshot, viewModel: LedgerViewModel) {
                     notificationAccessGranted = notificationAccess,
                     onOpenNotificationSettings = {
                         context.startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+                    },
+                    onReconnectNotificationListener = {
+                        val message = when (NotificationCaptureConnection.requestReconnect(context)) {
+                            ReconnectRequestResult.NOT_AUTHORIZED -> "请先在系统设置中允许拾账的通知使用权"
+                            ReconnectRequestResult.REQUESTED -> "已请求系统重新连接；连接成功后状态会自动更新"
+                            ReconnectRequestResult.FAILED -> "系统未能接受重连请求，请关闭后重新开启通知使用权"
+                        }
+                        Toast.makeText(context, message, Toast.LENGTH_LONG).show()
                     },
                 )
             }

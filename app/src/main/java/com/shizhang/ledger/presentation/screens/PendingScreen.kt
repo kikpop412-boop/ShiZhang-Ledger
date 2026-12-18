@@ -75,6 +75,7 @@ fun PendingScreen(
     viewModel: LedgerViewModel,
     notificationAccessGranted: Boolean,
     onOpenNotificationSettings: () -> Unit,
+    onReconnectNotificationListener: () -> Unit,
 ) {
     var statusFilter by remember { mutableStateOf(PendingStatus.PENDING) }
     var selected = remember { mutableStateMapOf<String, Boolean>() }
@@ -124,8 +125,15 @@ fun PendingScreen(
                         Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(Modifier.height(6.dp))
-                    TextButton(onClick = onOpenNotificationSettings) {
-                        Text(if (notificationAccessGranted) "查看系统通知访问设置" else "前往系统设置授权")
+                    Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                        if (notificationAccessGranted && !snapshot.capture.connected) {
+                            Button(onClick = onReconnectNotificationListener) {
+                                Text("重新连接监听")
+                            }
+                        }
+                        TextButton(onClick = onOpenNotificationSettings) {
+                            Text(if (notificationAccessGranted) "系统通知访问设置" else "前往系统设置授权")
+                        }
                     }
                     Text(
                         "只处理授权且服务连接时出现的支付通知。通知可能被隐藏、合并或因系统限制而漏掉，不能据此获得完整支付流水。",

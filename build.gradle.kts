@@ -10,5 +10,5 @@ tasks.register<Copy>("deliverDebugApk") {
     dependsOn(":app:assembleDebug")
     from(project(":app").layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
     into(layout.projectDirectory.dir("dist"))
-    rename { "拾账-1.0.1-debug.apk" }
+    rename { "拾账-1.0.2-debug.apk" }
 }
